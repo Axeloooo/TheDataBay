@@ -42,7 +42,7 @@ export function DisplayCurrencySelector({
             buttonClassName,
             className,
           )}
-          title={`${title} - quotes only, settlement stays USDC`}
+          title={`${title} - quotes only, settlement uses the listing's token`}
         >
           <img
             src={selected.icon}
