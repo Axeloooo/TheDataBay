@@ -599,7 +599,7 @@ POST /api/v1/purchase-requests/{request_id}/review
 Authorization: Bearer <user-scope token from POST /api/v1/auth/verify>
 ```
 
-**Who can review:** only the wallet named in the request's `requester_address` — the buyer whose funds the agent proposes to spend. The reviewer is taken from the bearer token (wallet sign-in), compared case-insensitively against `requester_address`, and recorded as `reviewed_by`. The agent's `owner_address` does **not** grant review rights: it is self-declared on agent registration and cannot consent to spending another wallet's funds.
+**Who can review:** only the wallet named in the request's `requester_address` — the buyer whose funds the agent proposes to spend. The reviewer is taken from the bearer token (wallet sign-in), compared case-insensitively against `requester_address`, and recorded as `reviewed_by`. The agent's `owner_address` does **not** grant review rights: it is the wallet that registered the agent, not the buyer, and cannot consent to spending another wallet's funds.
 
 **Request fields**
 
