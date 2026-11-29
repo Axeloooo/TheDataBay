@@ -178,7 +178,8 @@ async def async_upsert_dataset_key(
                 "nonce_b64": nonce_b64,
                 "dataset_url": dataset_url,
                 "dataset_hash": dataset_hash,
-                "seller_address": seller_address,
+                # Like the sync upsert: never clear a recorded seller.
+                **({"seller_address": seller_address} if seller_address is not None else {}),
                 "updated_at": now,
             },
         )
